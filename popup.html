@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>灵感捕手</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="header">
+        <div>
+          <h1>灵感捕手</h1>
+          <p>把这页值得复盘的东西先收好。</p>
+        </div>
+      </header>
+
+      <section class="panel current-page" aria-labelledby="currentTitle">
+        <h2 id="currentTitle">当前页面</h2>
+        <div class="field-block">
+          <span class="label">标题</span>
+          <p id="pageTitle" class="text-line loading">读取中...</p>
+        </div>
+        <div class="field-block">
+          <span class="label">链接</span>
+          <a id="pageUrl" class="text-line link" href="#" target="_blank" rel="noreferrer">读取中...</a>
+        </div>
+        <div class="field-block">
+          <span class="label">选中文字</span>
+          <p id="selectedText" class="selected-text muted">读取中...</p>
+        </div>
+      </section>
+
+      <section class="panel form-panel" aria-labelledby="saveTitle">
+        <h2 id="saveTitle">补充信息</h2>
+        <label class="input-label" for="noteInput">备注</label>
+        <textarea id="noteInput" rows="4" placeholder="写下你的想法、用途或复盘角度"></textarea>
+
+        <label class="input-label" for="tagsInput">标签</label>
+        <input id="tagsInput" type="text" placeholder="标题参考, 案例, 金句, 选题" />
+
+        <div class="actions">
+          <button id="saveButton" class="button primary" type="button">保存灵感</button>
+          <button id="exportButton" class="button secondary" type="button">导出全部</button>
+        </div>
+        <p id="statusMessage" class="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="panel list-panel" aria-labelledby="recentTitle">
+        <div class="section-head">
+          <h2 id="recentTitle">最近 10 条</h2>
+          <button id="clearButton" class="text-button danger" type="button">清空</button>
+        </div>
+        <div id="recordsList" class="records"></div>
+      </section>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
